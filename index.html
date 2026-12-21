@@ -2077,7 +2077,7 @@ function invPanel(){const tot=ITEMS.reduce((a,it)=>a+(S[it.k]||0),0),el=document
     d.innerHTML=`<div class="invIc"><canvas width="128" height="128"></canvas><span class="invN">x${fmt(n)}</span></div><b></b><small></small>`;d.querySelector("b").textContent=it.n;d.querySelector("small").textContent=it.d;
     invIcon(d.querySelector("canvas"),it.ic,it.c);const bt=document.createElement("button");bt.className="btn";const done=it.use==="coli"&&S.coliOpen;
     bt.textContent=n?(done?"Ya abierto":"Usar"):"No tienes";bt.disabled=!n||done;bt.onclick=()=>{sfx("click");invUse(it)};d.appendChild(bt);g.appendChild(d)});
-  if(!tot){const p=document.createElement("p");p.className="invHint";p.textContent="Aún no tienes objetos. Puedes conseguirlos con códigos secretos en The Vault.";el.appendChild(p)}
+  if(!tot){const p=document.createElement("p");p.className="invHint";p.textContent="Aún no tienes objetos.";el.appendChild(p)}
   return el}
 function invUse(it){if(!((S[it.k]||0)>0))return;
   if(it.use==="coli"){if(S.coliOpen){toast("El Coliseo ya está abierto");return}coliTry(null);buildAll();return}
