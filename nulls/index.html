@@ -5068,7 +5068,11 @@ async function cardTry(code){if(cardBusy)return;let h=cyrb53("MAPIS"+code),rw=GC
   for(let i=0;i<30;i++)try{parts.push({x:W/2,y:H/2,vx:(Math.random()-.5)*14,vy:-Math.random()*12,life:1.2,r:4+Math.random()*5,c:["#ffd23f","#2fc46a","#ff7ab8","#3fa7ff"][i%4]})}catch(e){}}
 function screenGlow(){let g=document.getElementById("codeGlow");if(!g){g=document.createElement("div");g.id="codeGlow";document.body.appendChild(g)}g.classList.remove("on");void g.offsetWidth;g.classList.add("on");clearTimeout(g._t);g._t=setTimeout(()=>g.classList.remove("on"),2600)}
 function codeSay(html,ok){const o=$("codeOut");o.className="codeOut "+(ok?"ok":"bad");o.innerHTML=html}
-function codeTry(){const raw=codeNorm($("codeIn").value);if(!raw)return;const cd=raw.replace(/[^A-Z0-9]/g,"");if(cd.length===16&&!VAULT[raw]){cardTry(cd);return}if(VAULT[raw]){codeSay("🔐 Ese es un código de <b>The Vault</b>. Escríbelo allí: botón The Vault del menú.",0);sfx("block");return}codeSay("❌ Esa tarjeta no existe. Tiene que tener 16 letras y números: XXXX-XXXX-XXXX-XXXX.",0);sfx("block");return;S.vault=S.vault||{};const v=VAULT[raw];
+/* código secreto del admin (en Códigos): te da a Final 2026 antes del 31 de diciembre */
+function adminCode(){S.admin=1;const had=!!S.owned.final2026;S.owned.final2026=S.owned.final2026||1;S.active="final2026";try{OWNC=null}catch(e){}save();ui();buildAll();sfx("boxHit");screenGlow();
+  codeSay(`<span class="big">¡Ya eres admin!</span>${had?"Ya tenías a Final 2026: ahora es tu mapi.":"Final 2026 es tuyo antes del 31 de diciembre. Ya es tu mapi."}`,1);$("codeIn").value="";
+  for(let i=0;i<30;i++)try{parts.push({x:W/2,y:H/2,vx:(Math.random()-.5)*14,vy:-Math.random()*12,life:1.2,r:4+Math.random()*5,c:["#ffd23f","#2fc46a","#ff7ab8","#3fa7ff"][i%4]})}catch(e){}}
+function codeTry(){const raw=codeNorm($("codeIn").value);if(!raw)return;const cd=raw.replace(/[^A-Z0-9]/g,"");if(raw==="123"){adminCode();return}if(cd.length===16&&!VAULT[raw]){cardTry(cd);return}if(VAULT[raw]){codeSay("🔐 Ese es un código de <b>The Vault</b>. Escríbelo allí: botón The Vault del menú.",0);sfx("block");return}codeSay("❌ Esa tarjeta no existe. Tiene que tener 16 letras y números: XXXX-XXXX-XXXX-XXXX.",0);sfx("block");return;S.vault=S.vault||{};const v=VAULT[raw];
   if(!v){codeSay("❌ Ese código no existe. Revisa que esté bien escrito.",0);sfx("block");return}
   if(S.vault[raw]){codeSay("Ya canjeaste <b>"+raw+"</b>. Cada código solo vale una vez.",0);sfx("block");return}
   $("codeModal").hidden=true;let r;try{r=v.give()}catch(e){r=false}$("codeModal").hidden=false;
